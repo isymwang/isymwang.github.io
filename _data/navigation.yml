@@ -1,0 +1,31 @@
+main:
+  - title: About
+    title_zh: 关于我
+    url: "#about-me"
+  - title: News
+    title_zh: 动态
+    url: "#news"
+  - title: Publications
+    title_zh: 论文
+    url: "#publications"
+  - title: Projects
+    title_zh: 项目
+    url: "#projects"
+  - title: Honors
+    title_zh: 荣誉
+    url: "#honors"
+  - title: Service
+    title_zh: 学术服务
+    url: "#service"
+  - title: Education
+    title_zh: 教育
+    url: "#education"
+  - title: Mentoring
+    title_zh: 学生培养
+    url: "#mentoring"
+  - title: Internships
+    title_zh: 实习
+    url: "#internships"
+  - title: Footprints
+    title_zh: 足迹
+    url: "#travels"
