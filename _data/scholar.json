@@ -1,0 +1,193 @@
+{
+  "scholar_id": "By3TYSwAAAAJ",
+  "updated": "2026-12-17T08:40:30+00:00",
+  "citedby": 372,
+  "publications": {
+    "By3TYSwAAAAJ:LkGwnXOMwfcC": {
+      "bib": {
+        "title": "Video stabilization: A comprehensive survey"
+      },
+      "num_citations": 91
+    },
+    "By3TYSwAAAAJ:ufrVoPGSRksC": {
+      "bib": {
+        "title": "A survey of feature matching methods"
+      },
+      "num_citations": 76
+    },
+    "By3TYSwAAAAJ:eQOLeE2rZwMC": {
+      "bib": {
+        "title": "Ship detection based on YOLO algorithm for visible images"
+      },
+      "num_citations": 32
+    },
+    "By3TYSwAAAAJ:aqlVkmm33-oC": {
+      "bib": {
+        "title": "Dual-scale transformer with variable bitrate synchronization for neural video compression"
+      },
+      "num_citations": 22
+    },
+    "By3TYSwAAAAJ:zYLM7Y9cAGgC": {
+      "bib": {
+        "title": "Temporal context video compression with flow-guided feature prediction"
+      },
+      "num_citations": 22
+    },
+    "By3TYSwAAAAJ:YsMSGLbcyi4C": {
+      "bib": {
+        "title": "Fgc-vc: Flow-guided context video compression"
+      },
+      "num_citations": 18
+    },
+    "By3TYSwAAAAJ:roLk4NBRz8UC": {
+      "bib": {
+        "title": "Multiscale motion-aware and spatial–temporal-channel contextual coding network for learned video compression"
+      },
+      "num_citations": 14
+    },
+    "By3TYSwAAAAJ:hqOjcs7Dif8C": {
+      "bib": {
+        "title": "STFE-VC: Spatio-temporal feature enhancement for learned video compression"
+      },
+      "num_citations": 12
+    },
+    "By3TYSwAAAAJ:IjCSPb-OGe4C": {
+      "bib": {
+        "title": "Learned video compression with spatial-temporal optimization"
+      },
+      "num_citations": 11
+    },
+    "By3TYSwAAAAJ:mVmsd5A6BfQC": {
+      "bib": {
+        "title": "Video stabilization: A comprehensive survey from classical mechanics to deep learning paradigms"
+      },
+      "num_citations": 10
+    },
+    "By3TYSwAAAAJ:UeHWp8X0CEIC": {
+      "bib": {
+        "title": "DMCVS: Decomposed motion compensation‐based video stabilization"
+      },
+      "num_citations": 10
+    },
+    "By3TYSwAAAAJ:W7OEmFMy1HYC": {
+      "bib": {
+        "title": "Adaptive video stabilization based on feature point detection and full-reference stability assessment"
+      },
+      "num_citations": 9
+    },
+    "By3TYSwAAAAJ:0EnyYjriUFMC": {
+      "bib": {
+        "title": "Fusing angular features for skeleton‐based action recognition using multi‐stream graph convolution network"
+      },
+      "num_citations": 8
+    },
+    "By3TYSwAAAAJ:ULOm3_A8WrAC": {
+      "bib": {
+        "title": "Neural video compression with in-loop contextual filtering and out-of-loop reconstruction enhancement"
+      },
+      "num_citations": 7
+    },
+    "By3TYSwAAAAJ:Se3iqnhoufwC": {
+      "bib": {
+        "title": "Optical flow based feature prediction and decomposed context for video compression"
+      },
+      "num_citations": 6
+    },
+    "By3TYSwAAAAJ:WF5omc3nYNoC": {
+      "bib": {
+        "title": "Scalable motion estimation and temporal context reinforcement for video compression using rgb sensors"
+      },
+      "num_citations": 5
+    },
+    "By3TYSwAAAAJ:Tyk-4Ss8FVUC": {
+      "bib": {
+        "title": "End-to-end variable-rate image compression with bi-resolution spatial-channel context aggregation"
+      },
+      "num_citations": 5
+    },
+    "By3TYSwAAAAJ:4TOpqqG69KYC": {
+      "bib": {
+        "title": "Structural Enhanced Robust Discriminative Least Squares Regression for Image Classification"
+      },
+      "num_citations": 4
+    },
+    "By3TYSwAAAAJ:qxL8FJ1GzNcC": {
+      "bib": {
+        "title": "Efficient local-global collaboration transcoding for JPEG AI"
+      },
+      "num_citations": 4
+    },
+    "By3TYSwAAAAJ:UebtZRa9Y70C": {
+      "bib": {
+        "title": "Intelligent video surveillance platform based on FFmpeg and Yolov5"
+      },
+      "num_citations": 4
+    },
+    "By3TYSwAAAAJ:_FxGoFyzp5QC": {
+      "bib": {
+        "title": "Learned video compression with refined adaptive flow pyramid and coordinate-aware attention"
+      },
+      "num_citations": 1
+    },
+    "By3TYSwAAAAJ:Y0pCki6q_DkC": {
+      "bib": {
+        "title": "Spatial-Temporal Motion Compensation for Learned Video Compression"
+      },
+      "num_citations": 1
+    },
+    "By3TYSwAAAAJ:L8Ckcad2t8MC": {
+      "bib": {
+        "title": "Robust Fidelity Guidance for Diffusion-Based Image Restoration with Non-Gaussian Noise"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:7PzlFSSx8tAC": {
+      "bib": {
+        "title": "Patch-wise and Spatial-Frequency Collaborative Network for Lightweight Image Super-Resolution"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:dhFuZR0502QC": {
+      "bib": {
+        "title": "Uncertainty-aware visual coding for robust embodied perception of unmanned systems"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:QIV2ME_5wuYC": {
+      "bib": {
+        "title": "Spatio-Temporal Complementary Repair GCN for Skeleton-Based Action Recognition Under Non-Ideal Condition"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:9ZlFYXVOiuMC": {
+      "bib": {
+        "title": "DSC-SPFC: End-to-End Structure-Preserving Feature Coding with Dual-Stream Companding"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:Wp0gIr-vW9MC": {
+      "bib": {
+        "title": "Dual-Domain Feature Modulation for Lightweight Image Super-Resolution"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:4DMP91E08xMC": {
+      "bib": {
+        "title": "HiDE: Hierarchical Dictionary-Based Entropy Modeling for Learned Image Compression"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:3fE2CSJIrl8C": {
+      "bib": {
+        "title": "Neighbor-Aware Feature-Driven Motion Compensation for Learned Video Compression"
+      },
+      "num_citations": 0
+    },
+    "By3TYSwAAAAJ:MXK_kJrjxJIC": {
+      "bib": {
+        "title": "Learned Video Compression with Spatial Correlation Priors and Hierarchical Temporal Attention"
+      },
+      "num_citations": 0
+    }
+  }
+}

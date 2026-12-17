@@ -24,7 +24,7 @@ Some examples:
 - [Personal Homepage of the author](https://rayeren.github.io/)
 
 ## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
+- **Automatically update google scholar citations**: the homepage displays the profile total and uses a saved snapshot when the latest data is unavailable.
 - **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
 - **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
 - **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
@@ -33,10 +33,9 @@ Some examples:
 ## Quick Start
 
 1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
+1. Enable **Get Citation Data** in GitHub Actions. It reads the public profile on pushes to `main`, on demand, and daily at 08:00 UTC. The workflow publishes `gs_data.json` to `google-scholar-stats` after a successful refresh.
+    1. The default profile is `By3TYSwAAAAJ`. If you reuse the site, change the profile link, set the `GOOGLE_SCHOLAR_ID` Actions secret and regenerate the snapshot for your profile.
+    1. To refresh the bundled offline snapshot, run `python -m pip install -r google_scholar_crawler/requirements.txt`, then `python google_scholar_crawler/main.py` from the repository root. Copy the verified `results/gs_data.json` to `_data/scholar.json`. The page keeps these counts when remote data is missing or older.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage
@@ -48,12 +47,7 @@ Some examples:
     1. More configuration details are described in the comments.
 1. Add your homepage content in `_pages/about.md`.
     1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
+    1. Keep the paper title, comma-separated authors and venue in their existing elements. Add `{% include paper-actions.html key="ying2026patchwise" year="2026" code="https://github.com/isymwang/PSFNet" %}` inside the paper text block. Use a unique key and add `type="inproceedings"` for conferences. Optional fields are `doi`, `volume`, `number`, `pages` and `code`. Only papers with a code URL show an external link.
 1. Your page will be published at `https://USERNAME.github.io`.
 
 ## Debug Locally

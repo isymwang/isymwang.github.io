@@ -23,14 +23,27 @@ redirect_from:
 
 <p class="bio-paragraph"><span data-lang="en">In 2024, I was a research intern at the Multimedia Lab, ByteDance Inc., collaborating with <a href="https://scholar.google.com/citations?user=ffdIhlEAAAAJ&hl=en">Yaojun Wu</a> and <a href="https://scholar.google.com/citations?user=p_GmN9YAAAAJ&hl=en">Zhaobin Zhang</a> under the guidance of <a href="https://scholar.google.com/citations?user=5rhIVxQAAAAJ&hl=en">Kai Zhang</a> and <a href="https://scholar.google.com/citations?user=8G5-2OMAAAAJ&hl=en">Li Zhang</a>.</span><span data-lang="zh">2024 年，我在字节跳动多媒体实验室开展科研实习，在 <a href="https://scholar.google.com/citations?user=5rhIVxQAAAAJ&hl=en">张凯</a> 和 <a href="https://scholar.google.com/citations?user=8G5-2OMAAAAJ&hl=en">张莉</a> 的指导下，与 <a href="https://scholar.google.com/citations?user=ffdIhlEAAAAJ&hl=en">吴耀军</a>、<a href="https://scholar.google.com/citations?user=p_GmN9YAAAAJ&hl=en">张召宾</a> 合作开展研究。</span></p>
 
-<a class="scholar-citation-badge" href="https://scholar.google.com/citations?user=By3TYSwAAAAJ&hl=en&oi=ao" aria-label="Google Scholar citations / 谷歌学术引用">
-  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-  <span class="scholar-citation-badge__label"><span data-lang="en">Citations</span><span data-lang="zh">学术引用</span></span>
-  <strong class="scholar-citation-badge__count" id="total_cit" aria-live="polite"><span data-lang="en">View</span><span data-lang="zh">查看</span></strong>
-</a>
+<div class="homepage-stats">
+  <a class="scholar-citation-badge" href="https://scholar.google.com/citations?user=By3TYSwAAAAJ&hl=en&oi=ao" aria-label="Google Scholar citations / 谷歌学术引用">
+    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+    <span class="scholar-citation-badge__label"><span data-lang="en">Citations</span><span data-lang="zh">学术引用</span></span>
+    <strong class="scholar-citation-badge__count" id="total_cit" aria-live="polite">{{ site.data.scholar.citedby | default: '—' }}</strong>
+  </a>
+  <div class="visit-stats" aria-live="polite" aria-atomic="true">
+    <span class="visit-metric">
+      <span data-lang="en" title="Estimated unique visitors to this homepage. Updated every minute by Busuanzi.">Visitors</span><span data-lang="zh" title="不蒜子按浏览器标识估算的累计访客数，每分钟更新。">累计访客</span>
+      <strong id="homepage-visitors" class="visitor-counter" role="img" aria-label="—">{% for digit in (1..5) %}<span>–</span>{% endfor %}</strong>
+    </span>
+    <span class="visit-metric">
+      <span data-lang="en" title="Total homepage views, including repeat visits.">Page views</span><span data-lang="zh" title="主页累计浏览次数，包含重复访问。">浏览次数</span>
+      <strong id="homepage-views">—</strong>
+    </span>
+  </div>
+</div>
 
 <h2 id="news">🔥 <span data-lang="en">News</span><span data-lang="zh">最新动态</span></h2>
 
+- *2026.12*: &nbsp;🎉 <span data-lang="en">Two papers accepted by AAAI 2027.</span><span data-lang="zh">两篇论文被 AAAI 2027 录用。</span>
 - *2026.12*: &nbsp;🎉 <span data-lang="en">One paper accepted by IEEE TCSVT.</span><span data-lang="zh">一篇论文被 IEEE TCSVT 录用。</span>
 - *2026.11*: &nbsp;🎉 <span data-lang="en">One paper accepted by Pattern Recognition.</span><span data-lang="zh">一篇论文被 Pattern Recognition 录用。</span>
 - *2026.10*: &nbsp;🎉 <span data-lang="en">One paper accepted by IEEE SPL.</span><span data-lang="zh">一篇论文被 IEEE SPL 录用。</span>
@@ -53,10 +66,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">Pattern Recognition (PR 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Uncertainty-Aware%20Visual%20Coding%20for%20Robust%20Embodied%20Perception%20of%20Unmanned%20Systems">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Uncertainty-Aware Visual Coding for Robust Embodied Perception of Unmanned Systems"></span>
-    </div>
+    {% include paper-actions.html key="wang2026uncertainty" year="2026" pages="115296" %}
   </div>
 </article>
 
@@ -71,11 +81,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE Signal Processing Letters (SPL 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="code-link" href="https://github.com/isymwang/PSFNet"><span data-lang="en">Code</span><span data-lang="zh">代码</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Patch-wise%20and%20Spatial-Frequency%20Collaborative%20Network%20for%20Lightweight%20Image%20Super-Resolution">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Patch-wise and Spatial-Frequency Collaborative Network for Lightweight Image Super-Resolution"></span>
-    </div>
+    {% include paper-actions.html key="ying2026patchwise" year="2026" code="https://github.com/isymwang/PSFNet" %}
   </div>
 </article>
 
@@ -90,10 +96,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">ACM International Conference on Multimedia (ACM MM 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=DSC-SPFC%3A%20End-to-End%20Structure-Preserving%20Feature%20Coding%20with%20Dual-Stream%20Companding">Google Scholar</a>
-      <span class="show_paper_citations" data-title="DSC-SPFC: End-to-End Structure-Preserving Feature Coding with Dual-Stream Companding"></span>
-    </div>
+    {% include paper-actions.html key="huang2026dscspfc" year="2026" type="inproceedings" pages="3434--3443" %}
   </div>
 </article>
 
@@ -108,11 +111,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">ACM Transactions on Multimedia Computing, Communications, and Applications (ACM TOMM 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1145/3801159"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Dual-Scale%20Transformer%20with%20Variable%20Bitrate%20Synchronization%20for%20Neural%20Video%20Compression">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Dual-Scale Transformer with Variable Bitrate Synchronization for Neural Video Compression"></span>
-    </div>
+    {% include paper-actions.html key="wang2026dualscale" year="2026" volume="22" number="5" pages="139:1--139:24" doi="10.1145/3801159" %}
   </div>
 </article>
 
@@ -128,11 +127,7 @@ redirect_from:
       <span class="paper-venue">IEEE International Conference on Multimedia &amp; Expo (ICME 2025)</span>
       <span class="paper-award"><span data-lang="en">Best Paper Finalist (Top 15 Best Paper)</span><span data-lang="zh">最佳论文入围（Top 15 Best Paper）</span></span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICME59968.2025.11208970"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Efficient%20Local-Global%20Collaboration%20Transcoding%20for%20JPEG%20AI">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Efficient Local-Global Collaboration Transcoding for JPEG AI"></span>
-    </div>
+    {% include paper-actions.html key="wang2025efficient" year="2025" type="inproceedings" pages="1--6" doi="10.1109/ICME59968.2025.11208970" %}
   </div>
 </article>
 
@@ -147,11 +142,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">Knowledge-Based Systems (KBS 2025)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1016/j.knosys.2025.113401"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Multiscale%20Motion-Aware%20and%20Spatial-Temporal-Channel%20Contextual%20Coding%20Network%20for%20Learned%20Video%20Compression">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Multiscale Motion-Aware and Spatial-Temporal-Channel Contextual Coding Network for Learned Video Compression"></span>
-    </div>
+    {% include paper-actions.html key="wang2025multiscale" year="2025" volume="316" pages="113401" doi="10.1016/j.knosys.2025.113401" %}
   </div>
 </article>
 
@@ -165,11 +156,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">Expert Systems with Applications (ESWA 2025)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1016/j.eswa.2025.126682"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=STFE-VC%3A%20Spatio-Temporal%20Feature%20Enhancement%20for%20Learned%20Video%20Compression">Google Scholar</a>
-      <span class="show_paper_citations" data-title="STFE-VC: Spatio-Temporal Feature Enhancement for Learned Video Compression"></span>
-    </div>
+    {% include paper-actions.html key="wang2025stfevc" year="2025" volume="272" pages="126682" doi="10.1016/j.eswa.2025.126682" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -179,11 +166,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">Expert Systems with Applications (ESWA 2024)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1016/j.eswa.2024.123322"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Temporal%20Context%20Video%20Compression%20with%20Flow-Guided%20Feature%20Prediction">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Temporal Context Video Compression with Flow-Guided Feature Prediction"></span>
-    </div>
+    {% include paper-actions.html key="wang2024temporal" year="2024" volume="247" pages="123322" doi="10.1016/j.eswa.2024.123322" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -193,11 +176,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">Neurocomputing, 2023</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1016/j.neucom.2022.10.008"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Video%20Stabilization%3A%20A%20Comprehensive%20Survey">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Video Stabilization: A Comprehensive Survey"></span>
-    </div>
+    {% include paper-actions.html key="wang2023stabilization" year="2023" volume="516" pages="205--230" doi="10.1016/j.neucom.2022.10.008" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -207,11 +186,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2024)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICASSP48485.2024.10446198"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Learned%20Video%20Compression%20with%20Spatial-Temporal%20Optimization">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Learned Video Compression with Spatial-Temporal Optimization"></span>
-    </div>
+    {% include paper-actions.html key="wang2024optimization" year="2024" type="inproceedings" pages="3715--3719" doi="10.1109/ICASSP48485.2024.10446198" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -221,11 +196,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE International Conference on Image Processing (ICIP 2023)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICIP49359.2023.10222501"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=FGC-VC%3A%20Flow-Guided%20Context%20Video%20Compression">Google Scholar</a>
-      <span class="show_paper_citations" data-title="FGC-VC: Flow-Guided Context Video Compression"></span>
-    </div>
+    {% include paper-actions.html key="wang2023fgcvc" year="2023" type="inproceedings" pages="3175--3179" doi="10.1109/ICIP49359.2023.10222501" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -235,11 +206,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">ACM International Conference on Multimedia (ACM MM 2025)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1145/3746027.3755059"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Neural%20Video%20Compression%20with%20In-Loop%20Contextual%20Filtering%20and%20Out-of-Loop%20Reconstruction%20Enhancement">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Neural Video Compression with In-Loop Contextual Filtering and Out-of-Loop Reconstruction Enhancement"></span>
-    </div>
+    {% include paper-actions.html key="wu2025neural" year="2025" type="inproceedings" pages="12016--12024" doi="10.1145/3746027.3755059" %}
   </div>
 </article>
 <article class="publication-compact" id="paper-eswa-2026">
@@ -249,11 +216,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">Expert Systems with Applications (ESWA 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1016/j.eswa.2025.130841"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Structural%20Enhanced%20Robust%20Discriminative%20Least%20Squares%20Regression%20for%20Image%20Classification">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Structural Enhanced Robust Discriminative Least Squares Regression for Image Classification"></span>
-    </div>
+    {% include paper-actions.html key="yang2026structural" year="2026" volume="305" pages="130841" doi="10.1016/j.eswa.2025.130841" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -263,11 +226,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICASSP55912.2026.11461376"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Dual-Domain%20Feature%20Modulation%20for%20Lightweight%20Image%20Super-Resolution">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Dual-Domain Feature Modulation for Lightweight Image Super-Resolution"></span>
-    </div>
+    {% include paper-actions.html key="huang2026dual" year="2026" type="inproceedings" pages="10592--10596" doi="10.1109/ICASSP55912.2026.11461376" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -277,11 +236,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2025)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICASSP49660.2025.10888905"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Learned%20Video%20Compression%20with%20Refined%20Adaptive%20Flow%20Pyramid%20and%20Coordinate-Aware%20Attention">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Learned Video Compression with Refined Adaptive Flow Pyramid and Coordinate-Aware Attention"></span>
-    </div>
+    {% include paper-actions.html key="huang2025pyramid" year="2025" type="inproceedings" pages="1--5" doi="10.1109/ICASSP49660.2025.10888905" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -291,11 +246,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE International Conference on Image Processing (ICIP 2025)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICIP55913.2025.11084689"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Learned%20Video%20Compression%20with%20Spatial%20Correlation%20Priors%20and%20Hierarchical%20Temporal%20Attention">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Learned Video Compression with Spatial Correlation Priors and Hierarchical Temporal Attention"></span>
-    </div>
+    {% include paper-actions.html key="huang2025priors" year="2025" type="inproceedings" pages="1468--1473" doi="10.1109/ICIP55913.2025.11084689" %}
   </div>
 </article>
 <article class="publication-compact">
@@ -305,11 +256,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE International Conference on Image Processing (ICIP 2025)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/ICIP55913.2025.11084507"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Neighbor-Aware%20Feature-Driven%20Motion%20Compensation%20for%20Learned%20Video%20Compression">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Neighbor-Aware Feature-Driven Motion Compensation for Learned Video Compression"></span>
-    </div>
+    {% include paper-actions.html key="lu2025neighbor" year="2025" type="inproceedings" pages="731--736" doi="10.1109/ICIP55913.2025.11084507" %}
   </div>
 </article>
 <article class="publication-compact" id="paper-tcsvt-2026">
@@ -319,11 +266,7 @@ redirect_from:
     <div class="paper-venue-row">
       <span class="paper-venue">IEEE Transactions on Circuits and Systems for Video Technology (TCSVT 2026)</span>
     </div>
-    <div class="paper-links">
-      <a class="paper-link" href="https://doi.org/10.1109/TCSVT.2026.3758428"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-      <a class="scholar-link" href="https://scholar.google.com/scholar?q=Robust%20Fidelity%20Guidance%20for%20Diffusion-Based%20Image%20Restoration%20with%20Non-Gaussian%20Noise">Google Scholar</a>
-      <span class="show_paper_citations" data-title="Robust Fidelity Guidance for Diffusion-Based Image Restoration with Non-Gaussian Noise"></span>
-    </div>
+    {% include paper-actions.html key="yang2026robust" year="2026" doi="10.1109/TCSVT.2026.3758428" %}
   </div>
 </article>
 
