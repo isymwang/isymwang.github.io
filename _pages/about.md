@@ -43,6 +43,7 @@ redirect_from:
 
 <h2 id="news">🔥 <span data-lang="en">News</span><span data-lang="zh">最新动态</span></h2>
 
+- *2026.12*: &nbsp;🎉 <span data-lang="en">One paper accepted by Neural Networks.</span><span data-lang="zh">一篇论文被 Neural Networks 录用。</span>
 - *2026.12*: &nbsp;🎉 <span data-lang="en">Two papers accepted by AAAI 2027.</span><span data-lang="zh">两篇论文被 AAAI 2027 录用。</span>
 - *2026.12*: &nbsp;🎉 <span data-lang="en">One paper accepted by IEEE TCSVT.</span><span data-lang="zh">一篇论文被 IEEE TCSVT 录用。</span>
 - *2026.11*: &nbsp;🎉 <span data-lang="en">One paper accepted by Pattern Recognition.</span><span data-lang="zh">一篇论文被 Pattern Recognition 录用。</span>
