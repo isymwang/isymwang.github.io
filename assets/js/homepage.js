@@ -95,75 +95,125 @@
 
 (function () {
   'use strict';
+  var stats = document.querySelector('.visit-stats');
   var visitors = document.getElementById('homepage-visitors');
   var views = document.getElementById('homepage-views');
-  if (!visitors || !views || location.origin !== 'https://isymwang.github.io') return;
+  if (!stats || !visitors || !views) return;
 
-  // Both languages and all section links share one homepage counter.
-  var endpoint = 'https://bsz.iirose.cn/api';
+  var online = location.origin === 'https://isymwang.github.io';
+  var endpoints = ['https://bsz.iirose.cn/api', 'https://busuanzi.9420.ltd/api'];
   var identityKey = 'homepage-bsz-id';
-  var firstVisit = true;
+  var cacheKey = 'homepage-visit-counts';
+  var status = stats.querySelector('.visit-status');
+  var stamp = status && status.querySelector('time');
+  var needsVisit = true;
   var pending = false;
   var refreshTimer;
 
-  function formatCount(count) {
-    return Number.isSafeInteger(count) && count >= 0 ? count.toLocaleString('en-US') : '—';
+  function counts(uv, pv, updated) {
+    if (!/^[0-9]+$/.test(uv) || !/^[0-9]+$/.test(pv) ||
+        !Number.isSafeInteger(Number(uv)) || !Number.isSafeInteger(Number(pv)) ||
+        !Number.isFinite(Date.parse(updated))) return null;
+    return { uv: Number(uv), pv: Number(pv), updated: updated };
   }
 
-  function displayStats(uv, pv) {
-    var label = formatCount(uv);
-    var digits = label === '—' ? '–––––' : String(uv).padStart(5, '0');
+  var last = counts(stats.dataset.uv, stats.dataset.pv, stats.dataset.updated);
+  if (online) {
+    try {
+      var previous = JSON.parse(localStorage.getItem(cacheKey));
+      var saved = previous && counts(previous.uv, previous.pv, previous.updated);
+      if (saved && (!last || saved.updated > last.updated)) last = saved;
+    } catch (error) { /* Storage may be unavailable in private browsing. */ }
+  }
+
+  function display(data, stale) {
+    if (!data) return;
+    var digits = String(data.uv).padStart(5, '0');
     if (visitors.textContent !== digits) {
-      visitors.setAttribute('aria-label', label);
-      visitors.replaceChildren(...Array.from(digits, function (digit) {
+      visitors.setAttribute('aria-label', data.uv.toLocaleString('en-US'));
+      visitors.textContent = '';
+      for (var digit of digits) {
         var cell = document.createElement('span');
         cell.textContent = digit;
-        return cell;
-      }));
+        visitors.appendChild(cell);
+      }
     }
-    var text = formatCount(pv);
+    var text = data.pv.toLocaleString('en-US');
     if (views.textContent !== text) views.textContent = text;
+    if (status) status.hidden = !stale;
+    if (stale && stamp) {
+      stamp.dateTime = data.updated;
+      stamp.textContent = new Date(data.updated).toLocaleString('sv-SE', {
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+    }
+  }
+
+  async function request(url, method) {
+    var headers = { 'x-bsz-referer': location.origin + '/' };
+    if (method === 'POST') {
+      try {
+        var identity = localStorage.getItem(identityKey);
+        if (identity) headers.Authorization = 'Bearer ' + identity;
+      } catch (error) {}
+    }
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, method === 'GET' ? 4000 : 8000);
+    try {
+      var response = await fetch(url, {
+        method: method, headers: headers, signal: controller.signal,
+        cache: 'no-store', credentials: 'omit', referrerPolicy: 'origin'
+      });
+      if (!response.ok) throw new Error('Visitor statistics unavailable');
+      var result = await response.json();
+      var data = result.success && result.data;
+      var current = data && counts(data.page_uv, data.page_pv, new Date().toISOString());
+      if (!current) throw new Error('Invalid visitor statistics');
+      var newIdentity = response.headers.get('Set-Bsz-Identity');
+      if (method === 'POST' && newIdentity) {
+        try { localStorage.setItem(identityKey, newIdentity); } catch (error) {}
+      }
+      return current;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   async function updateStats() {
     clearTimeout(refreshTimer);
     if (document.hidden || pending) return;
     pending = true;
-    // POST counts a page load. All subsequent requests, including retries, are read-only.
-    var method = firstVisit ? 'POST' : 'GET';
-    firstVisit = false;
-    var headers = { 'x-bsz-referer': location.origin + '/' };
-    if (method === 'POST') {
-      try {
-        var identity = localStorage.getItem(identityKey);
-        if (identity) headers.Authorization = 'Bearer ' + identity;
-      } catch (error) { /* Storage may be disabled in private browsing. */ }
-    }
-
-    var controller = new AbortController();
-    var timeout = setTimeout(function () { controller.abort(); }, 8000);
+    var delay = 60000;
     try {
-      var response = await fetch(endpoint, {
-        method: method, headers: headers, signal: controller.signal,
-        cache: 'no-store', credentials: 'omit', referrerPolicy: 'origin'
-      });
-      if (!response.ok) throw new Error('Visitor statistics unavailable');
-      var result = await response.json();
-      if (!result.success || !result.data) throw new Error('Invalid visitor statistics');
-      var newIdentity = response.headers.get('Set-Bsz-Identity');
-      if (method === 'POST' && newIdentity) {
-        try { localStorage.setItem(identityKey, newIdentity); } catch (error) {}
+      // Only retry reads. A lost POST response can still mean the visit was counted.
+      var endpoint = endpoints[0];
+      try {
+        last = await request(endpoint, 'GET');
+      } catch (error) {
+        endpoint = endpoints[1];
+        last = await request(endpoint, 'GET');
       }
-      displayStats(result.data.page_uv, result.data.page_pv);
+      display(last, false);
+      if (needsVisit && !document.hidden) {
+        needsVisit = false;
+        last = await request(endpoint, 'POST');
+        display(last, false);
+      }
     } catch (error) {
-      displayStats(null, null);
+      display(last, true);
+      delay = 15000;
     } finally {
-      clearTimeout(timeout);
+      if (last) {
+        try { localStorage.setItem(cacheKey, JSON.stringify(last)); } catch (error) {}
+      }
       pending = false;
-      if (!document.hidden) refreshTimer = setTimeout(updateStats, 60000);
+      if (!document.hidden) refreshTimer = setTimeout(updateStats, delay);
     }
   }
 
+  display(last, true);
+  if (!online) return;
   document.addEventListener('visibilitychange', updateStats);
+  window.addEventListener('online', updateStats);
   updateStats();
 })();

@@ -29,15 +29,19 @@ redirect_from:
     <span class="scholar-citation-badge__label"><span data-lang="en">Citations</span><span data-lang="zh">学术引用</span></span>
     <strong class="scholar-citation-badge__count" id="total_cit" aria-live="polite">{{ site.data.scholar.citedby | default: '—' }}</strong>
   </a>
-  <div class="visit-stats" aria-live="polite" aria-atomic="true">
+  <div class="visit-stats" aria-live="polite" aria-atomic="true" data-uv="{{ site.data.visitors.uv }}" data-pv="{{ site.data.visitors.pv }}" data-updated="{{ site.data.visitors.updated }}">
     <span class="visit-metric">
       <span data-lang="en" title="Estimated unique visitors to this homepage. Updated every minute by Busuanzi.">Visitors</span><span data-lang="zh" title="不蒜子按浏览器标识估算的累计访客数，每分钟更新。">累计访客</span>
-      <strong id="homepage-visitors" class="visitor-counter" role="img" aria-label="—">{% for digit in (1..5) %}<span>–</span>{% endfor %}</strong>
+      {% assign uv = site.data.visitors.uv | append: '' %}
+      {% if uv.size < 5 %}{% assign uv = uv | prepend: '00000' | slice: -5, 5 %}{% endif %}
+      {% assign digits = uv | split: '' %}
+      <strong id="homepage-visitors" class="visitor-counter" role="img" aria-label="{{ site.data.visitors.uv }}">{% for digit in digits %}<span>{{ digit }}</span>{% endfor %}</strong>
     </span>
     <span class="visit-metric">
       <span data-lang="en" title="Total homepage views, including repeat visits.">Page views</span><span data-lang="zh" title="主页累计浏览次数，包含重复访问。">浏览次数</span>
-      <strong id="homepage-views">—</strong>
+      <strong id="homepage-views">{{ site.data.visitors.pv }}</strong>
     </span>
+    <small class="visit-status"><span data-lang="en">Last updated</span><span data-lang="zh">上次更新</span> <time datetime="{{ site.data.visitors.updated }}">{{ site.data.visitors.updated | date: "%Y-%m-%d %H:%M %z" }}</time></small>
   </div>
 </div>
 
