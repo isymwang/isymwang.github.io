@@ -18,9 +18,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #389386; outline-offs
 .language-switch { display: flex; flex-shrink: 0; padding: 3px; background: #edf2f3; border-radius: 7px; gap: 2px; }
 .language-switch button { border: 0; border-radius: 5px; padding: 5px 9px; color: #5c7079; background: transparent; font-family: inherit; font-weight: 600; font-size: 12px; line-height: 1.5; cursor: pointer; }
 .language-switch button[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 1px 4px #173a4915; }
-#main { max-width: 1160px; margin-top: 42px; padding: 0 24px 48px; }
+#main { --profile-circle: 150px; max-width: 1160px; margin-top: 42px; padding: 0 24px 48px; }
 .sidebar { width: 200px; }
-.sidebar .author__avatar img { max-width: 160px; padding: 4px; border-color: #dbe5e8; }
+.sidebar .author__avatar img { box-sizing: content-box; width: var(--profile-circle); min-width: 0; padding: 4px; border-color: #dbe5e8; }
 .sidebar .author__name { color: var(--ink); font-size: 23px; letter-spacing: -.4px; }
 .sidebar .author__bio { color: var(--muted); font-size: 13px; }
 .sidebar .author__urls { font-size: 13px; line-height: 1.6; }
@@ -33,6 +33,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #389386; outline-offs
 .page__content h3 { color: var(--ink); font-size: 17px; margin-top: 26px; }
 .page__content p { margin-bottom: 15px; }
 .profile-intro { margin-bottom: 20px; }
+/* The visible seal is 434px tall within the 494px-high image. */
+.nau-logo { width: calc(var(--profile-circle) * 494 / 434); aspect-ratio: 1; overflow: hidden; }
+.nau-logo img { display: block; width: auto; max-width: none; height: 100%; }
+.profile-intro .nau-logo { float: right; margin: -22px 0 0 16px; }
+.profile_box .nau-logo { display: none; }
 .page__content .bio-paragraph { text-align: justify; text-justify: auto; }
 .profile-intro .intro-eyebrow { color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 2.2px; text-transform: uppercase; margin: 0 0 9px; }
 .page__content .intro-title { font-size: 46px; line-height: 1.15; color: var(--ink); letter-spacing: -1.7px; margin: 0 0 13px; padding: 0; border: 0; }
@@ -66,10 +71,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #389386; outline-offs
 @media (min-width: 925px) { .sidebar { position: sticky; top: 100px; } }
 @media (max-width: 1100px) { .site-navigation { gap: 15px; } .masthead .site-header { gap: 17px; } }
 @media (max-width: 924px) {
- #main { margin-top: 24px; padding: 0 22px 32px; }
+ #main { --profile-circle: 67px; margin-top: 24px; padding: 0 22px 32px; }
  .sidebar { float: none; width: 100%; margin: 0 0 32px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
  .page { float: none; width: 100%; padding: 0; }
- .sidebar .author__avatar img { max-width: 80px; }
  .profile_box { flex-wrap: wrap; gap: 10px; }
  .author__urls-wrapper { max-width: 100%; }
  .author__urls_sm { display: flex; flex-wrap: wrap; gap: 12px; font-size: 22px; }
@@ -82,6 +86,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #389386; outline-offs
 }
 @media (max-width: 600px) {
  body { font-size: 14px; }
+ .profile-intro .nau-logo { display: none; }
+ .profile_box .nau-logo { display: block; margin-top: -14px; }
+ .profile_box .author__content { flex: 1; min-width: 0; }
  .page__content .intro-title { font-size: 36px; }
  .intro-name-secondary { font-size: .5em; }
  .page__content h2 { margin-top: 36px; font-size: 22px; }
@@ -93,6 +100,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #389386; outline-offs
  .sidebar .author__bio { margin: 6px 0; }
  .author__urls-wrapper { flex-basis: 100%; margin-left: 0; }
  .company-inline { white-space: normal; }
+}
+@media (max-width: 370px) {
+ .profile_box { column-gap: 4px; }
+ .profile_box .author__content { padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 

@@ -9,6 +9,7 @@ redirect_from:
 ---
 
 <section class="profile-intro" id="about-me">
+  {% include nau-logo.html %}
   <h1 class="intro-title"><span data-lang="en">Yiming Wang <span class="intro-name-secondary">王一鸣</span></span><span data-lang="zh">王一鸣 <span class="intro-name-secondary">Yiming Wang</span></span></h1>
   <p class="intro-role"><span data-lang="en">Faculty Member · School of Computer Science<br>Nanjing Audit University</span><span data-lang="zh">南京审计大学 · 计算机学院教师</span></p>
   <div class="research-tags" aria-label="Research interests / 研究方向">
