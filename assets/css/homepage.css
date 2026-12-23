@@ -134,6 +134,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid #389386; outline-offs
 .page__content .paper-title { margin: 0 0 7px; color: #4b5156; font-size: 17px; font-weight: 700; line-height: 1.45; letter-spacing: 0; }
 .page__content .paper-authors { margin: 0 0 7px; color: #0875d7; font-size: 15px; font-weight: 500; line-height: 1.55; }
 .paper-authors strong { font-weight: 750; }
+#paper-nn-2026 .paper-thumbnail img { padding-top: 36px; }
+#paper-nn-2026 .paper-title { text-wrap: balance; }
+#paper-nn-2026 .paper-title span { white-space: nowrap; }
+#paper-nn-2026 .paper-box-text { container-type: inline-size; }
+#paper-nn-2026 .paper-authors {
+  font-size: 14px;
+  font-size: clamp(12px, 2.36cqi, 14px);
+  letter-spacing: -.12px;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
 .paper-venue-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 9px; margin: 0 0 8px; }
 .paper-venue { color: #354052; font-size: 15px; font-style: italic; font-weight: 650; line-height: 1.55; }
 .paper-award { display: inline-block; padding: 2px 7px; border: 1px solid #efb8ac; border-radius: 2px; background: #fff4ef; color: #c0392b; font-size: 12px; font-style: normal; font-weight: 650; line-height: 1.45; }

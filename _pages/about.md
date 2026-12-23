@@ -61,6 +61,21 @@ redirect_from:
 
 <p class="publication-note"><span data-lang="en"># Equal contribution. * Corresponding author.</span><span data-lang="zh"># 表示共同第一作者；* 表示通讯作者。</span></p>
 
+<article class="paper-box publication-card" id="paper-nn-2026">
+  <div class="paper-box-image"><div class="paper-thumbnail">
+    <span class="badge">Neural Networks 2026</span>
+    <img src="images/NN2026.jpg" alt="Restored portraits and their frequency spectra for DDPG, low-rank only, sparse only, and LRSD-DDPG" loading="lazy">
+  </div></div>
+  <div class="paper-box-text">
+    <h3 class="paper-title"><span>Diffusion-Based</span> Image Restoration with <span>Low-Rank</span> and Sparse Constraints in Data Consistency</h3>
+    <p class="paper-authors"><span>Zhangjing Yang</span>, <span>Rongjin Su</span>, <span>Tangchun Yang</span>, <strong>Yiming Wang<sup>*</sup></strong>, <span>Pu Huang</span>, <span>Fanlong Zhang</span></p>
+    <div class="paper-venue-row">
+      <span class="paper-venue">Neural Networks (NN 2026)</span>
+    </div>
+    {% include paper-actions.html key="yang2026diffusion" year="2026" pages="110062" doi="10.1016/j.neunet.2026.110062" %}
+  </div>
+</article>
+
 <article class="paper-box publication-card" id="paper-pr-2026">
   <div class="paper-box-image"><div class="paper-thumbnail">
     <span class="badge">Pattern Recognition 2026</span>
