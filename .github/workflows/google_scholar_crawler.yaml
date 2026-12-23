@@ -3,9 +3,14 @@ name: Get Citation Data
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/google_scholar_crawler.yaml'
+      - 'google_scholar_crawler/**'
+      - '_data/scholar.json'
   workflow_dispatch:
   schedule:
-    - cron: '0 8 * * *'
+    # 08:17, 16:17 and 00:17 in China. Do not retry a blocked request in a loop.
+    - cron: '17 0,8,16 * * *'
 
 permissions:
   contents: write
@@ -21,12 +26,14 @@ jobs:
       with:
         python-version: '3.12'
     - run: python -m pip install -r google_scholar_crawler/requirements.txt
+    - name: Test profile parsing offline
+      run: python -m unittest discover -s google_scholar_crawler
     - name: Read the public Google Scholar profile
       env:
         GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
         SCHOLAR_OUTPUT: ${{ runner.temp }}/scholar
       run: python google_scholar_crawler/main.py
-    - name: Publish the verified counts
+    - name: Publish the verified total
       run: |
         branch=google-scholar-stats
         if [ -n "$(git ls-remote --heads origin "refs/heads/$branch")" ]; then

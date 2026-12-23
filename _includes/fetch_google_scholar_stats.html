@@ -3,37 +3,68 @@
   'use strict';
   var total = document.getElementById('total_cit');
   if (!total) return;
+  var badge = total.closest('a');
   var repository = {{ site.repository | jsonify }};
-  var cdn = 'https://cdn.jsdelivr.net/gh/' + repository + '@google-scholar-stats/gs_data.json';
-  var raw = 'https://raw.githubusercontent.com/' + repository + '/google-scholar-stats/gs_data.json';
-  var sources = {% if site.google_scholar_stats_use_cdn %}[cdn, raw]{% else %}[raw, cdn]{% endif %};
-  // Only the profile total belongs on the homepage.
-  var profile = {{ site.data.scholar.scholar_id | jsonify }};
-  var snapshot = {
-    scholar_id: profile,
-    updated: {{ site.data.scholar.updated | jsonify }},
-    citedby: {{ site.data.scholar.citedby | jsonify }}
-  };
-  function render(data) {
-    var updated = Date.parse(data.updated);
-    if (data.scholar_id !== profile ||
-        !Number.isSafeInteger(data.citedby) || data.citedby < 0 ||
-        !Number.isFinite(updated) || updated < Date.parse(snapshot.updated)) {
-      throw new Error('Invalid or outdated citation data');
+  var current = {{ site.data.scholar | jsonify }};
+  var cacheKey = 'scholar-total:' + current.scholar_id;
+  var sources = ['https://raw.githubusercontent.com/' + repository + '/google-scholar-stats/gs_data.json'];
+  {% if site.google_scholar_stats_use_cdn %}
+  sources.push('https://cdn.jsdelivr.net/gh/' + repository + '@google-scholar-stats/gs_data.json');
+  {% endif %}
+
+  function render() {
+    var zh = document.documentElement.dataset.language === 'zh';
+    var when = new Date(current.updated).toLocaleString('sv-SE', {
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    });
+    var value = current.citedby.toLocaleString('en-US');
+    if (total.textContent !== value) total.textContent = value;
+    badge.title = 'Google Scholar · ' + (zh ? '上次核对 ' : 'Last checked ') + when;
+    badge.setAttribute('aria-label', (zh ? '学术引用 ' : 'Citations ') + value + ' · ' + badge.title);
+  }
+
+  // Scholar can correct its count downwards. Compare verification times, not counts.
+  function accept(data, save) {
+    if (!data || data.scholar_id !== current.scholar_id ||
+        !Number.isSafeInteger(data.citedby) || data.citedby <= 0 ||
+        typeof data.updated !== 'string') return;
+    var stamp = Date.parse(data.updated);
+    if (!Number.isFinite(stamp) || stamp <= Date.parse(current.updated) ||
+        stamp > Date.now() + 5 * 60000) return;
+    current = {scholar_id: data.scholar_id, citedby: data.citedby, updated: data.updated};
+    render();
+    if (save) {
+      try { localStorage.setItem(cacheKey, JSON.stringify(current)); } catch (e) {}
     }
-    total.textContent = data.citedby.toLocaleString('en-US');
-    total.title = 'Google Scholar · ' + new Date(updated).toISOString().slice(0, 10);
   }
-  function load(index) {
-    if (index >= sources.length) return;
+
+  async function load(url) {
     var controller = new AbortController();
-    var timeout = setTimeout(function () { controller.abort(); }, 6000);
-    fetch(sources[index], { signal: controller.signal }).then(function (response) {
-      if (!response.ok) throw new Error('Citation data unavailable');
-      return response.json();
-    }).then(render).catch(function () { load(index + 1); }).finally(function () { clearTimeout(timeout); });
+    var timer = setTimeout(function () { controller.abort(); }, 8000);
+    try {
+      var response = await fetch(url, {cache: 'no-store', credentials: 'omit', signal: controller.signal});
+      if (response.ok) accept(await response.json(), true);
+    } catch (e) {
+      // A failed or delayed mirror must never erase a verified value.
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  if (profile) render(snapshot);
-  if (location.protocol !== 'file:') load(0);
+
+  render();
+  document.addEventListener('languagechange', render);
+  if (location.protocol === 'file:') return;
+  try { accept(JSON.parse(localStorage.getItem(cacheKey)), false); } catch (e) {}
+
+  var lastCheck = 0;
+  function refresh() {
+    if (document.hidden || Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    sources.forEach(load);
+  }
+  refresh();
+  window.addEventListener('online', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  setInterval(refresh, 60 * 60000);
 })();
 </script>
