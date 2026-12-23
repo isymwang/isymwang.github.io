@@ -42,9 +42,32 @@ class ScholarTest(unittest.TestCase):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 main.parse_profile(source, ID)
 
+    def test_action_diagnostics_do_not_expose_response_data(self):
+        with tempfile.TemporaryDirectory() as folder:
+            summary = Path(folder, "summary.md")
+            cases = [
+                (HTTPError("https://scholar.google.com", 429, "private", {}, None), "HTTP 429"),
+                (TimeoutError("private"), "timed out"),
+                (BytesIO(b"<html>private</html>"), "verifiable profile"),
+            ]
+            for response, reason in cases:
+                with self.subTest(reason=reason), patch.dict(
+                    os.environ, GITHUB_ACTIONS="true", GITHUB_STEP_SUMMARY=str(summary),
+                    GOOGLE_SCHOLAR_ID=ID, SCHOLAR_OUTPUT=folder
+                ), patch.object(main, "urlopen", side_effect=[response]) as get, patch("builtins.print") as log:
+                    with self.assertRaisesRegex(SystemExit, reason):
+                        main.main()
+                    get.assert_called_once()
+                    message = log.call_args.args[0]
+                    self.assertTrue(message.startswith("::error title=Google Scholar::"))
+                    for text in [message, summary.read_text()]:
+                        self.assertIn(reason, text)
+                        self.assertNotIn("private", text)
+                    self.assertFalse(Path(folder, "gs_data.json").exists())
+
     def test_publish_and_preserve_verified_result(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(
-            os.environ, SCHOLAR_OUTPUT=folder, GOOGLE_SCHOLAR_ID=ID
+            os.environ, SCHOLAR_OUTPUT=folder, GOOGLE_SCHOLAR_ID=ID, GITHUB_ACTIONS="false"
         ), patch.object(main, "urlopen") as get:
             get.return_value = BytesIO(profile())
             with patch("builtins.print"):
@@ -61,10 +84,10 @@ class ScholarTest(unittest.TestCase):
                 main.main()
             get.side_effect = None
             get.return_value = BytesIO(profile("0"))
-            with self.assertRaisesRegex(ValueError, "zero"):
+            with self.assertRaisesRegex(SystemExit, "zero"):
                 main.main()
             get.return_value = BytesIO(b"<html>Sign in</html>")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(SystemExit, "verifiable profile"):
                 main.main()
             self.assertEqual(before, [f.read_bytes() for f in files])
 

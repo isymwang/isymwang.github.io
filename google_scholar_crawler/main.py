@@ -4,11 +4,23 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from lxml import html
+from lxml.etree import ParserError
+
+
+def stop_sync(reason):
+    # Report only controlled diagnostics. Never publish the returned HTML or a secret.
+    message = f"{reason} Keeping the last verified total until the next scheduled check."
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        print(f"::error title=Google Scholar::{message}")
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write(f"### Google Scholar\n\n{message}\n")
+    raise SystemExit(message)
 
 
 def parse_profile(source, scholar_id):
@@ -47,17 +59,25 @@ def main():
     previous = json.loads(snapshot.read_text(encoding="utf-8"))
     scholar_id = os.getenv("GOOGLE_SCHOLAR_ID", "").strip() or previous["scholar_id"]
     if scholar_id != previous["scholar_id"]:
-        raise ValueError("GOOGLE_SCHOLAR_ID does not match the homepage profile.")
+        stop_sync("GOOGLE_SCHOLAR_ID does not match the homepage profile.")
     query = urlencode({"user": scholar_id, "hl": "en"})
     request = Request("https://scholar.google.com/citations?" + query,
                       headers={"User-Agent": "HomepageCitationSync/1.0"})
     try:
         with urlopen(request, timeout=25) as response:
-            data = parse_profile(response.read(), scholar_id)
+            source = response.read()
     except HTTPError as error:
-        raise SystemExit(f"Scholar returned HTTP {error.code}. Keeping the previous total until the next run.") from error
+        if error.code == 429:
+            stop_sync("Google Scholar rate limited this request (HTTP 429).")
+        stop_sync(f"Google Scholar returned HTTP {error.code}.")
+    except (URLError, TimeoutError, ConnectionError):
+        stop_sync("The runner could not connect to Google Scholar or the request timed out.")
+    try:
+        data = parse_profile(source, scholar_id)
+    except (ValueError, ParserError):
+        stop_sync("The response did not contain a verifiable profile and all-time citation total.")
     if data["citedby"] == 0 and previous["citedby"] > 0:
-        raise ValueError("Unexpected zero citations. Keeping the previous count.")
+        stop_sync("Google Scholar unexpectedly returned zero citations.")
 
     folder = Path(os.getenv("SCHOLAR_OUTPUT", "results"))
     folder.mkdir(parents=True, exist_ok=True)
