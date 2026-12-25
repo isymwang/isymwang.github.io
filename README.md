@@ -33,9 +33,10 @@ Some examples:
 ## Quick Start
 
 1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. **Get Citation Data** runs on GitHub Actions at 00:17, 08:17 and 16:17 UTC. It also runs on changes to its workflow, crawler or bundled snapshot, and supports manual runs.
+1. **Get Citation Data** is scheduled for 00:17, 08:17 and 16:17 UTC on GitHub Actions. Queued runs can start later.
+    1. To enter a confirmed total, open [Get Citation Data](https://github.com/isymwang/isymwang.github.io/actions/workflows/google_scholar_crawler.yaml), select **Run workflow** on `main`, enter a positive integer in **引用总数**, and run it. This skips Scholar for that run only. Leave the field blank to query Scholar directly.
     1. The workflow reads **Citations → All** from the public Google Scholar profile. The optional `GOOGLE_SCHOLAR_ID` secret must match the ID in `_data/scholar.json`. When reusing this site, update the ID, profile links and bundled snapshot together.
-    1. A successful check writes the verified total and timestamp to `gs_data.json` on the `google-scholar-stats` branch. A failed check leaves the previous result intact. The homepage compares the timestamps from GitHub, the optional CDN, browser storage and the bundled snapshot. Hover over Citations to see the last successful check in local time.
+    1. Confirmed totals are published to `gs_data.json` on the `google-scholar-stats` branch. A change in count or source updates `_data/scholar.json` on `main` and requests a GitHub Pages build. Pushing a snapshot directly mirrors the committed record. Failed checks keep the previous count. Hover over Citations to see the source and local confirmation time.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

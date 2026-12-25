@@ -7,7 +7,10 @@
   var repository = {{ site.repository | jsonify }};
   var current = {{ site.data.scholar | jsonify }};
   var cacheKey = 'scholar-total:' + current.scholar_id;
-  var sources = ['https://raw.githubusercontent.com/' + repository + '/google-scholar-stats/gs_data.json'];
+  var sources = [
+    {{ '/scholar.json' | relative_url | jsonify }},
+    'https://raw.githubusercontent.com/' + repository + '/google-scholar-stats/gs_data.json'
+  ];
   {% if site.google_scholar_stats_use_cdn %}
   sources.push('https://cdn.jsdelivr.net/gh/' + repository + '@google-scholar-stats/gs_data.json');
   {% endif %}
@@ -19,7 +22,10 @@
     });
     var value = current.citedby.toLocaleString('en-US');
     if (total.textContent !== value) total.textContent = value;
-    badge.title = 'Google Scholar · ' + (zh ? '上次核对 ' : 'Last checked ') + when;
+    var label = current.source === 'manual'
+      ? (zh ? '作者手动确认 ' : 'Confirmed by author ')
+      : (zh ? '上次核对 ' : 'Last checked ');
+    badge.title = 'Google Scholar · ' + label + when;
     badge.setAttribute('aria-label', (zh ? '学术引用 ' : 'Citations ') + value + ' · ' + badge.title);
   }
 
@@ -31,7 +37,8 @@
     var stamp = Date.parse(data.updated);
     if (!Number.isFinite(stamp) || stamp <= Date.parse(current.updated) ||
         stamp > Date.now() + 5 * 60000) return;
-    current = {scholar_id: data.scholar_id, citedby: data.citedby, updated: data.updated};
+    current = {scholar_id: data.scholar_id, citedby: data.citedby, updated: data.updated,
+      source: data.source === 'manual' ? 'manual' : 'scholar'};
     render();
     if (save) {
       try { localStorage.setItem(cacheKey, JSON.stringify(current)); } catch (e) {}

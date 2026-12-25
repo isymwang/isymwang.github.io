@@ -35,9 +35,10 @@ AcadHomepage
 ## 快速开始
 
 1. Fork本仓库到`USERNAME/USERNAME.github.io`，其中`USERNAME`是你的github用户名。
-1. **Get Citation Data** 由 GitHub Actions 在北京时间每天 00:17、08:17 和 16:17 定时运行。修改同步程序、工作流或离线数据也会触发更新，支持手动运行。
+1. **Get Citation Data** 计划在北京时间每天 00:17、08:17 和 16:17 由 GitHub Actions 查询。实际启动时间受排队影响。
+    1. 手动更新时，打开 [Get Citation Data](https://github.com/isymwang/isymwang.github.io/actions/workflows/google_scholar_crawler.yaml)，点击 **Run workflow**，选择 `main`，在「引用总数」填入已核对的整数，再点击 **Run workflow**。留空会查询 Google Scholar。填入数字则跳过查询，标为「作者手动确认」，下次定时任务仍会正常查询。
     1. 程序从 Google Scholar 个人页读取「引用次数」的「全部」一栏。若设置了 `GOOGLE_SCHOLAR_ID`，它需要与 `_data/scholar.json` 中的学者 ID 相同。换用其他账号时，请同步更新个人页链接和离线数据。
-    1. 核对成功后，程序会把引用总数和时间写入 `google-scholar-stats` 分支的 `gs_data.json`。遇到限流或页面内容异常时保留上次记录。将鼠标悬停在「学术引用」上可查看上次核对时间。
+    1. 每次确认后，程序将总数和时间写入 `google-scholar-stats` 分支的 `gs_data.json`。数字或来源变化时同步更新 `main` 上的 `_data/scholar.json` 并请求 GitHub Pages 重新构建。直接提交更新后的 `_data/scholar.json` 时，工作流只同步这份记录。查询失败会保留上次记录。悬停「学术引用」可查看来源和时间。
 1. 使用 [favicon-generator](https://redketchup.io/favicon-generator)生成favicon（网页icon文件），并下载所有文件到`REPO/images`。
 1. 修改主页配置文件[_config.yml](../_config.yml):
     1. `title`: 主页标题

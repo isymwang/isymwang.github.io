@@ -28,6 +28,33 @@ def profile(value="1,234", user=ID):
 
 
 class ScholarTest(unittest.TestCase):
+    def setUp(self):
+        env = patch.dict(os.environ, SYNC_SNAPSHOT="false", MANUAL_CITATIONS="")
+        env.start()
+        self.addCleanup(env.stop)
+
+    def test_manual_confirmation_never_calls_scholar(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(
+            os.environ, SCHOLAR_OUTPUT=folder, MANUAL_CITATIONS=" 377 ", GITHUB_ACTIONS="false"
+        ), patch.object(main, "urlopen") as get, patch("builtins.print"):
+            main.main()
+            path = Path(folder, "gs_data.json")
+            data = json.loads(path.read_text())
+            self.assertEqual((data["scholar_id"], data["source"], data["citedby"]), (ID, "manual", 377))
+            self.assertEqual(json.loads(Path(folder, "gs_data_shieldsio.json").read_text())["message"], "377")
+            for value in ["0", "-10", "3.77", "377次", "1000000000", "1\n2", "3,770"]:
+                os.environ["MANUAL_CITATIONS"] = value
+                with self.assertRaisesRegex(SystemExit, "positive integer"):
+                    main.main()
+                self.assertEqual(json.loads(path.read_text()), data)
+            get.assert_not_called()
+
+    def test_snapshot_does_not_change_the_confirmation_time(self):
+        previous = {"scholar_id": ID, "citedby": 377, "updated": "2026-12-25T04:55:38+00:00", "source": "manual"}
+        with patch.dict(os.environ, SYNC_SNAPSHOT="true"), patch.object(main, "urlopen") as get:
+            self.assertEqual(main.get_total(previous), previous)
+            get.assert_not_called()
+
     def test_total_does_not_need_full_paper_list(self):
         data = main.parse_profile(profile(), ID)
         self.assertEqual(data["citedby"], 1234)

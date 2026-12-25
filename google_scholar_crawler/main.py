@@ -1,4 +1,4 @@
-"""Save the verified all-time citation total for one public Scholar profile."""
+"""Save an author's confirmation or read the all-time total from their Scholar profile."""
 import json
 import os
 import re
@@ -14,7 +14,7 @@ from lxml.etree import ParserError
 
 def stop_sync(reason):
     # Report only controlled diagnostics. Never publish the returned HTML or a secret.
-    message = f"{reason} Keeping the last verified total until the next scheduled check."
+    message = f"{reason} Keeping the previous total. To confirm it manually, use Run workflow → 引用总数."
     if os.getenv("GITHUB_ACTIONS") == "true":
         print(f"::error title=Google Scholar::{message}")
         if os.getenv("GITHUB_STEP_SUMMARY"):
@@ -54,12 +54,7 @@ def parse_profile(source, scholar_id):
     }
 
 
-def main():
-    snapshot = Path(__file__).resolve().parents[1] / "_data" / "scholar.json"
-    previous = json.loads(snapshot.read_text(encoding="utf-8"))
-    scholar_id = os.getenv("GOOGLE_SCHOLAR_ID", "").strip() or previous["scholar_id"]
-    if scholar_id != previous["scholar_id"]:
-        stop_sync("GOOGLE_SCHOLAR_ID does not match the homepage profile.")
+def read_scholar(scholar_id):
     query = urlencode({"user": scholar_id, "hl": "en"})
     request = Request("https://scholar.google.com/citations?" + query,
                       headers={"User-Agent": "HomepageCitationSync/1.0"})
@@ -76,8 +71,35 @@ def main():
         data = parse_profile(source, scholar_id)
     except (ValueError, ParserError):
         stop_sync("The response did not contain a verifiable profile and all-time citation total.")
-    if data["citedby"] == 0 and previous["citedby"] > 0:
-        stop_sync("Google Scholar unexpectedly returned zero citations.")
+    return data
+
+
+def get_total(previous):
+    scholar_id = previous["scholar_id"]
+    # A commit to the bundled snapshot already carries its own confirmation time.
+    if os.getenv("SYNC_SNAPSHOT") == "true":
+        return previous
+    supplied = os.getenv("MANUAL_CITATIONS", "").strip()
+    if supplied:
+        if not re.fullmatch(r"[1-9][0-9]{0,8}", supplied):
+            stop_sync("Enter a positive integer without commas or units.")
+        return {
+            "scholar_id": scholar_id,
+            "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "citedby": int(supplied),
+            "source": "manual",
+        }
+    if (os.getenv("GOOGLE_SCHOLAR_ID", "").strip() or scholar_id) != scholar_id:
+        stop_sync("GOOGLE_SCHOLAR_ID does not match the homepage profile.")
+    return read_scholar(scholar_id)
+
+
+def main():
+    snapshot = Path(__file__).resolve().parents[1] / "_data" / "scholar.json"
+    previous = json.loads(snapshot.read_text(encoding="utf-8"))
+    data = get_total(previous)
+    if type(data["citedby"]) is not int or data["citedby"] <= 0:
+        stop_sync("Unexpected zero or invalid citation count.")
 
     folder = Path(os.getenv("SCHOLAR_OUTPUT", "results"))
     folder.mkdir(parents=True, exist_ok=True)
@@ -86,7 +108,8 @@ def main():
         (folder / (name + ".json")).write_text(
             json.dumps(contents, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-    print(f"Google Scholar: {data['citedby']} citations at {data['updated']}")
+    origin = "Author confirmation" if data.get("source") == "manual" else "Google Scholar"
+    print(f"{origin}: {data['citedby']} citations at {data['updated']}")
 
 
 if __name__ == "__main__":
